@@ -645,6 +645,7 @@ function initRsvp() {
   const dodge = () => {
     if (dodges >= noLines.length || Date.now() - lastDodge < 350) return;
     lastDodge = Date.now();
+    card.classList.add("dodging");
     const cr = card.getBoundingClientRect();
     if (!noBtn.classList.contains("runaway")) {
       const br = noBtn.getBoundingClientRect();
@@ -658,11 +659,25 @@ function initRsvp() {
     const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight, pad = 12;
     const maxX = cr.width - bw - pad, maxY = cr.height - bh - pad;
     const curX = parseFloat(noBtn.style.left), curY = parseFloat(noBtn.style.top);
-    let x, y, tries = 0;
-    do {
+    // Never land on top of a field or button, or the form becomes unusable.
+    const m = 10;
+    const blocked = [...form.querySelectorAll("input, textarea, button, .decline-link")]
+      .filter((el) => el !== noBtn)
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return { l: r.left - cr.left - m, t: r.top - cr.top - m, r: r.right - cr.left + m, b: r.bottom - cr.top + m };
+      });
+    const free = (px, py) => !blocked.some((o) => px < o.r && px + bw > o.l && py < o.b && py + bh > o.t);
+    let x, y, found = false;
+    for (let i = 0; i < 80 && !found; i++) {
       x = pad + Math.random() * Math.max(0, maxX - pad);
       y = pad + Math.random() * Math.max(0, maxY - pad);
-    } while (Math.hypot(x - curX, y - curY) < 120 && ++tries < 20);
+      found = free(x, y) && Math.hypot(x - curX, y - curY) >= 100;
+    }
+    if (!found) {
+      x = pad + Math.random() * Math.max(0, maxX - pad);
+      y = maxY;
+    }
     noBtn.style.left = `${x}px`;
     noBtn.style.top = `${y}px`;
     noBtn.style.transform = `rotate(${(Math.random() - 0.5) * 20}deg)`;

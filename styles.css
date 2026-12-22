@@ -38,7 +38,7 @@ body {
 
 body.locked { overflow: hidden; height: 100dvh; }
 
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
 
 #petals, #confetti {
   position: fixed;
@@ -770,6 +770,7 @@ body.revealed .scroll-cue { animation: fadeUp 1s ease 3s forwards; }
 .rsvp-actions .btn { flex: 1 1 auto; }
 #noBtn { transition: left 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), top 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), transform 0.3s ease, background 0.2s ease; z-index: 5; }
 #noBtn.runaway { position: absolute; flex: none; }
+.rsvp-card.dodging { padding-bottom: 5rem; }
 
 .rsvp-done { text-align: center; padding: 1rem 0; animation: popIn 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
 .rsvp-done h3 { font-family: var(--script); font-weight: 400; font-size: 2.6rem; color: var(--plum); }
