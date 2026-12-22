@@ -31,12 +31,9 @@ const CONFIG = {
 
   events: [
     // "end" is optional; leave it out to show only the start time
-    { icon: "💒", title: "الزفّة", start: "2027-01-23T17:00",
+    { icon: "💒", title: "الزفّة والسهرة", start: "2027-01-23T17:00", end: "2027-01-23T20:00",
       place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
-      note: "يُنصح بإحضار المناديل… العريس سيبكي حتماً." },
-    { icon: "🎉", title: "السهرة", start: "2027-01-23T18:00",
-      place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
-      note: "أحضر حذاءً مريحاً… وقد أعذر من أنذر." },
+      note: "أحضر المناديل للزفّة، والحذاء المريح للسهرة… العريس سيبكي، والدبكة لن ترحم!" },
   ],
 
   terms: [
@@ -78,7 +75,10 @@ function fillContent() {
   $("[data-sc-weekday]").textContent = fmtDate(weddingDate, { weekday: "long" });
   $("[data-sc-date]").textContent = fmtDate(weddingDate, { month: "long", day: "numeric" });
   $("[data-sc-year]").textContent = num(weddingDate.getFullYear());
-  $("[data-sc-time]").textContent = "الساعة " + fmtTime(weddingDate);
+  const weddingEnd = CONFIG.events[0]?.end;
+  $("[data-sc-time]").textContent = weddingEnd
+    ? `من ${fmtTime(weddingDate)} حتى ${fmtTime(weddingEnd)}`
+    : "الساعة " + fmtTime(weddingDate);
 
   document.title = `${coupleNames} — دعوة زفاف 💌`;
 }

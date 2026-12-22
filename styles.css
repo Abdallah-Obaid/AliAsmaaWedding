@@ -564,7 +564,8 @@ body.revealed .scroll-cue { animation: fadeUp 1s ease 3s forwards; }
 /* ================= EVENTS ================= */
 .events {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 400px));
+  justify-content: center;
   gap: 1.5rem;
 }
 .event {
