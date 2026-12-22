@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf8f3" />
+  <title>You're Invited! 💌</title>
+  <meta name="description" content="You are cordially invited to our wedding. Open the envelope!" />
+  <meta property="og:title" content="You're Invited! 💌" />
+  <meta property="og:description" content="Open the envelope — something wonderful is inside." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ ENVELOPE INTRO ============ -->
+  <div id="intro">
+    <p class="intro-hint">You've got mail <span class="wiggle">💌</span></p>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter">
+        <p class="letter-small">You are invited to</p>
+        <p class="letter-script">the wedding of</p>
+        <p class="letter-names" data-names></p>
+        <p class="letter-heart">💕</p>
+        <p class="letter-small">Please open with joy</p>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button class="seal" id="seal" aria-label="Open the invitation">
+        <span data-initials></span>
+      </button>
+    </div>
+    <p class="intro-sub">Tap the seal to open</p>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero">
+      <p class="eyebrow">Together with their families <em>(and one very judgmental cat 🐈)</em></p>
+      <h1 class="names">
+        <span class="name" data-groom></span>
+        <span class="amp">&amp;</span>
+        <span class="name" data-bride></span>
+      </h1>
+      <svg class="heart-line" viewBox="0 0 300 60" aria-hidden="true">
+        <path d="M0 30 H110 C120 30 122 12 135 12 C146 12 150 22 150 26 C150 22 154 12 165 12 C178 12 180 30 165 42 L150 54 L135 42 C120 30 122 30 135 30 H300" />
+      </svg>
+      <p class="tagline">are finally making it official!</p>
+      <p class="date-line" data-date-pretty></p>
+      <a href="#countdown" class="scroll-cue" aria-label="Scroll down">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section id="countdown" class="section">
+      <h2 class="section-title reveal">Counting Down</h2>
+      <p class="section-sub reveal">Until we say "I do" (and then "I'm hungry")</p>
+      <div class="countdown reveal" id="cd">
+        <div class="unit"><div class="flip"><span data-cd="days">00</span></div><small>Days</small></div>
+        <div class="unit"><div class="flip"><span data-cd="hours">00</span></div><small>Hours</small></div>
+        <div class="unit"><div class="flip"><span data-cd="minutes">00</span></div><small>Minutes</small></div>
+        <div class="unit"><div class="flip"><span data-cd="seconds">00</span></div><small>Seconds</small></div>
+      </div>
+      <p class="cd-fun reveal"><span id="cdFun"></span></p>
+    </section>
+
+    <!-- ============ SCRATCH CARD ============ -->
+    <section id="scratch" class="section">
+      <h2 class="section-title reveal">Save the Date</h2>
+      <p class="section-sub reveal">Scratch the gold to reveal the big day</p>
+      <div class="scratch-card reveal" id="scratchCard">
+        <div class="scratch-content">
+          <span class="sc-day" data-sc-weekday></span>
+          <span class="sc-date" data-sc-date></span>
+          <span class="sc-year" data-sc-year></span>
+          <span class="sc-time" data-sc-time></span>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch area"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section id="story" class="section">
+      <h2 class="section-title reveal">Our (Slightly Chaotic) Story</h2>
+      <p class="section-sub reveal">Every love story is beautiful. Ours is also a little ridiculous.</p>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="quiz" class="section">
+      <h2 class="section-title reveal">Who's More Likely To…</h2>
+      <p class="section-sub reveal">How well do you know us? Pick a side.</p>
+      <div class="quiz-card glass reveal" id="quizCard">
+        <div class="quiz-progress"><span id="quizBar"></span></div>
+        <p class="quiz-q" id="quizQ"></p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-pick="groom"><span class="qb-emoji">🤵</span><span data-groom-plain></span></button>
+          <button class="quiz-btn" data-pick="bride"><span class="qb-emoji">👰</span><span data-bride-plain></span></button>
+        </div>
+        <p class="quiz-fun" id="quizFun"></p>
+        <button class="btn btn-ghost quiz-next" id="quizNext" hidden>Next question →</button>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section id="events" class="section">
+      <h2 class="section-title reveal">The Big Day</h2>
+      <p class="section-sub reveal">Where to be, and when to be hungry</p>
+      <div class="events" id="eventsList"></div>
+    </section>
+
+    <!-- ============ TERMS ============ -->
+    <section id="terms" class="section">
+      <h2 class="section-title reveal">Terms &amp; Conditions</h2>
+      <p class="section-sub reveal">Please read carefully. Legally binding*</p>
+      <div class="terms-card glass reveal">
+        <ul class="terms" id="termsList"></ul>
+        <div class="stamp" id="stamp">Certified<br />Party Guest</div>
+        <p class="fine-print">*Not legally binding. But the cat is watching.</p>
+      </div>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section id="rsvp" class="section">
+      <h2 class="section-title reveal">Will You Join Us?</h2>
+      <p class="section-sub reveal">Kindly reply by <strong data-rsvp-deadline></strong></p>
+      <div class="rsvp-card glass reveal" id="rsvpCard">
+        <form id="rsvpForm" class="rsvp-form" novalidate>
+          <label class="field">
+            <span>Your name</span>
+            <input type="text" id="rsvpName" placeholder="e.g. The Favourite Cousin" autocomplete="name" required />
+          </label>
+          <div class="field">
+            <span>How many of you?</span>
+            <div class="stepper">
+              <button type="button" class="step" data-step="-1" aria-label="Fewer guests">−</button>
+              <output id="guestCount">1</output>
+              <button type="button" class="step" data-step="1" aria-label="More guests">+</button>
+            </div>
+            <small class="guest-fun" id="guestFun">Just you. Perfect.</small>
+          </div>
+          <label class="field">
+            <span>A message for the couple <em>(optional)</em></span>
+            <textarea id="rsvpMsg" rows="3" placeholder="Words of wisdom, song requests, cake demands…"></textarea>
+          </label>
+          <p class="rsvp-error" id="rsvpError" role="alert"></p>
+          <div class="rsvp-actions" id="rsvpActions">
+            <button type="submit" class="btn btn-primary" id="yesBtn">Yes, I'll be there! 🎉</button>
+            <button type="button" class="btn btn-ghost" id="noBtn">Sorry, I can't</button>
+          </div>
+          <button type="button" class="decline-link" id="declineLink">Seriously can't make it? Let us know 💔</button>
+        </form>
+        <div class="rsvp-done" id="rsvpDone" hidden>
+          <div class="dance">💃🕺</div>
+          <h3>Yay! You're on the list!</h3>
+          <p id="doneText"></p>
+          <div class="done-actions" id="doneActions"></div>
+          <button class="btn btn-ghost small" id="rsvpReset">Change my answer</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-names" data-names></p>
+      <p>Made with love, laughter &amp; way too much coffee ☕</p>
+      <p class="tiny">No cats were harmed in the making of this invitation.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
