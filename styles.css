@@ -258,6 +258,14 @@ body.revealed .amp { animation: ampIn 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) 1s for
 body.revealed .heart-line path { animation: draw 2.2s ease 1.3s forwards; }
 body.revealed .tagline { animation: fadeUp 1s ease 2s forwards; }
 body.revealed .date-line { animation: fadeUp 1s ease 2.3s forwards; }
+.venue-line {
+  margin-top: 0.3rem;
+  font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+  opacity: 0;
+}
+body.revealed .venue-line { animation: fadeUp 1s ease 2.6s forwards; }
 
 .scroll-cue {
   position: absolute;

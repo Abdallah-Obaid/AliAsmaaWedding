@@ -37,13 +37,13 @@ const CONFIG = {
 
   events: [
     { icon: "💒", title: "الزفّة", start: "2027-01-23T17:00", end: "2027-01-23T18:00",
-      place: "قاعة حديقة الورد", address: "شارع الياسمين ١٢٣، عمّان",
+      place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
       note: "يُنصح بإحضار المناديل… العريس سيبكي حتماً." },
     { icon: "🍰", title: "حفل العشاء", start: "2027-01-23T18:30", end: "2027-01-23T22:30",
-      place: "قاعة الاحتفالات الكبرى", address: "شارع الفرح ٤٥، عمّان",
+      place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
       note: "عشاء، كيك، ورقصات مثيرة للجدل." },
     { icon: "💃", title: "السهرة", start: "2027-01-23T22:30", end: "2027-01-24T00:30",
-      place: "تراس السطح", address: "شارع الفرح ٤٥، عمّان",
+      place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
       note: "أحضر حذاءً مريحاً… وقد أعذر من أنذر." },
   ],
 
@@ -82,6 +82,7 @@ function fillContent() {
   splitWords($("[data-bride]"), CONFIG.bride, 6);
 
   $("[data-date-pretty]").textContent = fmtDate(weddingDate, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  $("[data-venue]").textContent = `📍 ${CONFIG.events[0].place} – عمّان`;
   $("[data-sc-weekday]").textContent = fmtDate(weddingDate, { weekday: "long" });
   $("[data-sc-date]").textContent = fmtDate(weddingDate, { month: "long", day: "numeric" });
   $("[data-sc-year]").textContent = num(weddingDate.getFullYear());
@@ -508,7 +509,7 @@ function renderEvents() {
       ${e.address ? `<div class="event-address">${escapeHtml(e.address)}</div>` : ""}
       <p class="event-note">${escapeHtml(e.note)}</p>
       <div class="event-actions">
-        ${e.address ? `<a class="btn btn-ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place + ", " + e.address)}">📍 الخريطة</a>` : ""}
+        ${e.address ? `<a class="btn btn-ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.map || `${e.place}, ${e.address}`)}">📍 الخريطة</a>` : ""}
         <button class="btn btn-gold small" data-ics="${i}">📅 أضف للتقويم</button>
       </div>
     </article>`).join("");
