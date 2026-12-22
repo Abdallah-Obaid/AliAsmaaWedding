@@ -21,17 +21,22 @@ const CONFIG = {
     { emoji: "💍", date: "2026-08-26", title: "كتب الكتاب" },
   ],
 
-  quiz: [
-    { q: "مين قال «بحبك» أولاً؟", a: "groom", fun: "قالها فجأة وهو يأكل البيتزا. رومانسي؟ قابل للنقاش." },
-    { q: "مين الطبّاخ الأفضل؟", a: "bride", fun: "أشهر أطباقه: «كورن فليكس… بس فاخر»." },
-    { q: "مين يتأخر أكثر في التجهّز؟", a: "groom", fun: "الشعر. دائماً الشعر." },
-    { q: "مين رح يبكي أولاً في العرس؟", a: "groom", fun: "بكى في تذوّق الكيك… مرتين." },
-    { q: "مين المفضّل عند القطة؟", a: "bride", fun: "القطة تتحمّله بالكاد." },
-  ],
+  // Quiz section is disabled (see the commented <section id="quiz"> in index.html)
+  // quiz: [
+  //   { q: "مين قال «بحبك» أولاً؟", a: "groom", fun: "قالها فجأة وهو يأكل البيتزا. رومانسي؟ قابل للنقاش." },
+  //   { q: "مين الطبّاخ الأفضل؟", a: "bride", fun: "أشهر أطباقه: «كورن فليكس… بس فاخر»." },
+  //   { q: "مين يتأخر أكثر في التجهّز؟", a: "groom", fun: "الشعر. دائماً الشعر." },
+  //   { q: "مين رح يبكي أولاً في العرس؟", a: "groom", fun: "بكى في تذوّق الكيك… مرتين." },
+  //   { q: "مين المفضّل عند القطة؟", a: "bride", fun: "القطة تتحمّله بالكاد." },
+  // ],
 
   events: [
     // "end" is optional; leave it out to show only the start time
     { icon: "💒", title: "الزفّة والسهرة", start: "2027-01-23T17:00", end: "2027-01-23T20:00",
+      schedule: [
+        { title: "الزفّة", start: "2027-01-23T17:00" },
+        { title: "السهرة", start: "2027-01-23T17:15", end: "2027-01-23T20:00" },
+      ],
       place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
       note: "أحضر المناديل للزفّة، والحذاء المريح للسهرة… العريس سيبكي، والدبكة لن ترحم!" },
   ],
@@ -522,6 +527,9 @@ function renderEvents() {
       <span class="event-icon">${e.icon}</span>
       <h3>${escapeHtml(e.title)}</h3>
       <div class="event-time">${e.end ? `${fmtTime(e.start)} – ${fmtTime(e.end)}` : `الساعة ${fmtTime(e.start)}`}</div>
+      ${e.schedule ? `<ul class="event-schedule">${e.schedule.map((s) => `
+        <li><span>${escapeHtml(s.title)}</span><span>${s.end ? `${fmtTime(s.start)} – ${fmtTime(s.end)}` : fmtTime(s.start)}</span></li>`).join("")}
+      </ul>` : ""}
       <div class="event-place">${escapeHtml(e.place)}</div>
       ${e.address ? `<div class="event-address">${escapeHtml(e.address)}</div>` : ""}
       <p class="event-note">${escapeHtml(e.note)}</p>
@@ -780,6 +788,6 @@ initPetals();
 initReveal();
 initCountdown();
 initScratch();
-initQuiz();
+// initQuiz();
 initRsvp();
 initTapHearts();

@@ -584,6 +584,23 @@ body.revealed .scroll-cue { animation: fadeUp 1s ease 3s forwards; }
 .event:nth-child(3) .event-icon { animation-delay: -2.4s; }
 .event h3 { font-family: var(--serif); font-size: 1.8rem; color: var(--plum); margin: 0.4rem 0 0.2rem; }
 .event-time { font-weight: 700; color: var(--gold-dark); }
+.event-schedule {
+  list-style: none;
+  margin: 0.8rem auto 0.2rem;
+  max-width: 260px;
+  display: grid;
+  gap: 0.4rem;
+}
+.event-schedule li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(248, 225, 228, 0.6);
+  font-size: 0.95rem;
+}
+.event-schedule li span:first-child { font-weight: 700; color: var(--plum); }
 .event-place { font-weight: 600; margin-top: 0.6rem; }
 .event-address { font-size: 0.92rem; color: var(--ink-soft); }
 .event-note {
