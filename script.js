@@ -14,17 +14,11 @@ const CONFIG = {
   whatsapp: "", // international format, digits only, e.g. "962791234567"
   email: "",    // e.g. "ali.and.asmaa@example.com"
 
+  // Milestones (YYYY-MM-DD); each card counts the days since that date
   story: [
-    { emoji: "☕", date: "ربيع ٢٠١٩", title: "حادثة القهوة",
-      text: "طلبت لاتيه بالكراميل، فأخذه هو «بالغلط». وحتى اليوم لا أحد منهما يعترف بالذنب." },
-    { emoji: "🍝", date: "صيف ٢٠١٩", title: "أول لقاء",
-      text: "حجز عشاءً فاخراً، فأكلت نصف صحنه. عندها عرف أنها هي." },
-    { emoji: "🗺️", date: "٢٠٢١", title: "أول رحلة عائلية",
-      text: "قال خرائط جوجل ٣ ساعات، فاستغرقت الرحلة ٧. وما زالا يتجادلان: من كان يقرأ الخريطة؟" },
-    { emoji: "🐈", date: "٢٠٢٣", title: "وصول القطة",
-      text: "تبنّيا قطة. القطة الآن تدير البيت ولها الكلمة الأخيرة في كل القرارات." },
-    { emoji: "💍", date: "٢٠٢٦", title: "الخطوبة",
-      text: "جاء مع أهله لطلب يدها وهو يرتجف. قالت «موافقة»… بعد دقيقة كاملة من الضحك." },
+    { emoji: "🤝", date: "2026-07-24", title: "أول لقاء" },
+    { emoji: "📖", date: "2026-08-07", title: "قراءة الفاتحة" },
+    { emoji: "💍", date: "2026-08-26", title: "كتب الكتاب" },
   ],
 
   quiz: [
@@ -422,15 +416,40 @@ function initScratch() {
 
 /* ---------------- Story timeline ---------------- */
 function renderStory() {
-  $("#timeline").innerHTML = CONFIG.story.map((s) => `
-    <div class="t-item reveal">
-      <div class="t-dot">${s.emoji}</div>
-      <div class="t-card glass">
-        <div class="t-date">${escapeHtml(s.date)}</div>
-        <div class="t-title">${escapeHtml(s.title)}</div>
-        <p class="t-text">${escapeHtml(s.text)}</p>
-      </div>
-    </div>`).join("");
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysUnit = (n) => (n >= 3 && n <= 10 ? "أيام" : "يوم");
+
+  $("#storyCards").innerHTML = CONFIG.story.map((s, i) => {
+    const days = Math.round((today - new Date(`${s.date}T00:00:00`)) / 86400000);
+    return `
+    <article class="s-card reveal" style="transition-delay:${i * 0.15}s">
+      <div class="s-title">${escapeHtml(s.title)}</div>
+      <div class="s-date">${fmtDate(`${s.date}T00:00:00`, { day: "numeric", month: "long", year: "numeric" })}</div>
+      <span class="s-icon">${s.emoji}</span>
+      <div class="s-divider">♥</div>
+      <div class="s-since">${days >= 0 ? "منذ" : "بعد"}</div>
+      <div class="s-num" data-days="${Math.abs(days)}">${num(0)}</div>
+      <div class="s-unit">${daysUnit(Math.abs(days))}</div>
+      <div class="s-foot">♥</div>
+    </article>`;
+  }).join("");
+
+  const countUp = (el) => {
+    const target = Number(el.dataset.days);
+    if (reduceMotion) { el.textContent = num(target); return; }
+    const start = performance.now(), dur = 1600;
+    const step = (t) => {
+      const p = Math.min(1, (t - start) / dur);
+      el.textContent = num(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  $$(".s-num").forEach((el) => io.observe(el));
 }
 
 /* ---------------- Quiz ---------------- */
