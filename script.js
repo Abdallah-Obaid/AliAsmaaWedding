@@ -2,55 +2,57 @@
    ✏️  EDIT EVERYTHING ABOUT YOUR WEDDING HERE
    ========================================================= */
 const CONFIG = {
-  bride: "Asmaa",
-  groom: "Ali",
+  bride: "أسماء",
+  groom: "علي",
   // Local time of the ceremony (YYYY-MM-DDTHH:MM:SS)
   date: "2027-01-23T17:00:00",
-  rsvpDeadline: "January 9, 2027",
+  rsvpDeadline: "2027-01-09",
+  // "ar-EG" → يناير with Arabic digits, "ar-JO" → كانون الثاني, "ar-u-nu-latn" → Western digits
+  locale: "ar-EG",
 
   // RSVP delivery — fill in one or both (leave "" to hide the button)
   whatsapp: "", // international format, digits only, e.g. "962791234567"
   email: "",    // e.g. "ali.and.asmaa@example.com"
 
   story: [
-    { emoji: "☕", date: "Spring 2019", title: "The Coffee Incident",
-      text: "She ordered a caramel latte. He grabbed it by \"mistake\". Neither of them has admitted fault to this day." },
-    { emoji: "🍝", date: "Summer 2019", title: "The First Date",
-      text: "He booked a fancy dinner. She ate half of his pasta. He knew right then that this was the one." },
-    { emoji: "🗺️", date: "2021", title: "The First Road Trip",
-      text: "Google Maps said 3 hours. It took 7. They still argue about who was navigating." },
-    { emoji: "🐈", date: "2023", title: "The Cat Joined",
-      text: "They adopted a cat. The cat now runs the household and has final approval on all decisions." },
-    { emoji: "💍", date: "2026", title: "The Proposal",
-      text: "He got down on one knee. She thought he dropped his phone. She said YES (after laughing for a full minute)." },
+    { emoji: "☕", date: "ربيع ٢٠١٩", title: "حادثة القهوة",
+      text: "طلبت لاتيه بالكراميل، فأخذه هو «بالغلط». وحتى اليوم لا أحد منهما يعترف بالذنب." },
+    { emoji: "🍝", date: "صيف ٢٠١٩", title: "أول لقاء",
+      text: "حجز عشاءً فاخراً، فأكلت نصف صحنه. عندها عرف أنها هي." },
+    { emoji: "🗺️", date: "٢٠٢١", title: "أول رحلة عائلية",
+      text: "قال خرائط جوجل ٣ ساعات، فاستغرقت الرحلة ٧. وما زالا يتجادلان: من كان يقرأ الخريطة؟" },
+    { emoji: "🐈", date: "٢٠٢٣", title: "وصول القطة",
+      text: "تبنّيا قطة. القطة الآن تدير البيت ولها الكلمة الأخيرة في كل القرارات." },
+    { emoji: "💍", date: "٢٠٢٦", title: "الخطوبة",
+      text: "جاء مع أهله لطلب يدها وهو يرتجف. قالت «موافقة»… بعد دقيقة كاملة من الضحك." },
   ],
 
   quiz: [
-    { q: "Who said \"I love you\" first?", a: "groom", fun: "He blurted it out mid-pizza. Romantic? Debatable." },
-    { q: "Who is the better cook?", a: "bride", fun: "His signature dish is \"cereal, but fancy\"." },
-    { q: "Who takes longer to get ready?", a: "groom", fun: "The hair. It's always the hair." },
-    { q: "Who will cry first at the wedding?", a: "groom", fun: "He cried at the cake tasting. Twice." },
-    { q: "Who is the cat's favourite?", a: "bride", fun: "The cat tolerates him. Barely." },
+    { q: "مين قال «بحبك» أولاً؟", a: "groom", fun: "قالها فجأة وهو يأكل البيتزا. رومانسي؟ قابل للنقاش." },
+    { q: "مين الطبّاخ الأفضل؟", a: "bride", fun: "أشهر أطباقه: «كورن فليكس… بس فاخر»." },
+    { q: "مين يتأخر أكثر في التجهّز؟", a: "groom", fun: "الشعر. دائماً الشعر." },
+    { q: "مين رح يبكي أولاً في العرس؟", a: "groom", fun: "بكى في تذوّق الكيك… مرتين." },
+    { q: "مين المفضّل عند القطة؟", a: "bride", fun: "القطة تتحمّله بالكاد." },
   ],
 
   events: [
-    { icon: "💒", title: "Ceremony", start: "2027-01-23T17:00", end: "2027-01-23T18:00",
-      place: "Rose Garden Chapel", address: "123 Blossom Street, Amman",
-      note: "Tissues recommended. The groom WILL cry." },
-    { icon: "🥂", title: "Reception", start: "2027-01-23T18:30", end: "2027-01-23T22:30",
-      place: "The Grand Ballroom", address: "45 Celebration Ave, Amman",
-      note: "Dinner, cake & questionable dance moves." },
-    { icon: "🕺", title: "After Party", start: "2027-01-23T22:30", end: "2027-01-24T00:30",
-      place: "Skyline Rooftop", address: "45 Celebration Ave, Amman",
-      note: "Bring comfy shoes. You have been warned." },
+    { icon: "💒", title: "الزفّة", start: "2027-01-23T17:00", end: "2027-01-23T18:00",
+      place: "قاعة حديقة الورد", address: "شارع الياسمين ١٢٣، عمّان",
+      note: "يُنصح بإحضار المناديل… العريس سيبكي حتماً." },
+    { icon: "🍰", title: "حفل العشاء", start: "2027-01-23T18:30", end: "2027-01-23T22:30",
+      place: "قاعة الاحتفالات الكبرى", address: "شارع الفرح ٤٥، عمّان",
+      note: "عشاء، كيك، ورقصات مثيرة للجدل." },
+    { icon: "💃", title: "السهرة", start: "2027-01-23T22:30", end: "2027-01-24T00:30",
+      place: "تراس السطح", address: "شارع الفرح ٤٥، عمّان",
+      note: "أحضر حذاءً مريحاً… وقد أعذر من أنذر." },
   ],
 
   terms: [
-    "I will dance at least once, even if it's just \"the sprinkler\".",
-    "I will NOT propose at someone else's wedding.",
-    "I will eat the cake. All of it, if necessary.",
-    "I will put my phone away during the vows (the photographer has it covered).",
-    "I will tell the bride she looks stunning at least 3 times.",
+    "أتعهّد بالرقص مرة واحدة على الأقل، حتى لو كانت دبكة عشوائية.",
+    "أتعهّد بعدم طلب يد أحد في عرس غيري.",
+    "أتعهّد بأكل الكيك… كله إذا لزم الأمر.",
+    "أتعهّد بإبعاد هاتفي أثناء الزفّة (المصوّر متكفّل بكل شيء).",
+    "أتعهّد بأن أقول للعروس إنها تبدو مذهلة ٣ مرات على الأقل.",
   ],
 };
 
@@ -61,36 +63,39 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = matchMedia("(hover: hover)").matches;
 const weddingDate = new Date(CONFIG.date);
+const L = CONFIG.locale;
+const num = (n, digits = 1) => new Intl.NumberFormat(L, { minimumIntegerDigits: digits, useGrouping: false }).format(n);
+const fmtDate = (d, opts) => new Date(d).toLocaleDateString(L, opts);
+const fmtTime = (d) => new Date(d).toLocaleTimeString(L, { hour: "numeric", minute: "2-digit" });
+const coupleNames = `${CONFIG.groom} و${CONFIG.bride}`;
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ---------------- Populate text ---------------- */
 function fillContent() {
-  const names = `${CONFIG.groom} & ${CONFIG.bride}`;
-  $$("[data-names]").forEach((el) => (el.textContent = names));
-  $$("[data-initials]").forEach((el) => (el.textContent = `${CONFIG.groom[0]}&${CONFIG.bride[0]}`));
+  $$("[data-names]").forEach((el) => (el.textContent = coupleNames));
+  $$("[data-initials]").forEach((el) => (el.textContent = `${CONFIG.groom[0]} ♥ ${CONFIG.bride[0]}`));
   $$("[data-bride-plain]").forEach((el) => (el.textContent = CONFIG.bride));
   $$("[data-groom-plain]").forEach((el) => (el.textContent = CONFIG.groom));
-  $$("[data-rsvp-deadline]").forEach((el) => (el.textContent = CONFIG.rsvpDeadline));
+  $$("[data-rsvp-deadline]").forEach((el) => (el.textContent = fmtDate(CONFIG.rsvpDeadline, { day: "numeric", month: "long", year: "numeric" })));
 
-  splitLetters($("[data-groom]"), CONFIG.groom, 0);
-  splitLetters($("[data-bride]"), CONFIG.bride, CONFIG.groom.length + 2);
+  splitWords($("[data-groom]"), CONFIG.groom, 0);
+  splitWords($("[data-bride]"), CONFIG.bride, 6);
 
-  $("[data-date-pretty]").textContent = weddingDate.toLocaleDateString("en-US", {
-    weekday: "long", year: "numeric", month: "long", day: "numeric",
-  });
-  $("[data-sc-weekday]").textContent = weddingDate.toLocaleDateString("en-US", { weekday: "long" });
-  $("[data-sc-date]").textContent = weddingDate.toLocaleDateString("en-US", { month: "long", day: "numeric" });
-  $("[data-sc-year]").textContent = weddingDate.getFullYear();
-  $("[data-sc-time]").textContent = "at " + weddingDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  $("[data-date-pretty]").textContent = fmtDate(weddingDate, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  $("[data-sc-weekday]").textContent = fmtDate(weddingDate, { weekday: "long" });
+  $("[data-sc-date]").textContent = fmtDate(weddingDate, { month: "long", day: "numeric" });
+  $("[data-sc-year]").textContent = num(weddingDate.getFullYear());
+  $("[data-sc-time]").textContent = "الساعة " + fmtTime(weddingDate);
 
-  document.title = `${names} — You're Invited! 💌`;
+  document.title = `${coupleNames} — دعوة زفاف 💌`;
 }
 
-function splitLetters(el, text, offset) {
+// Arabic letters join, so names animate word by word rather than letter by letter.
+function splitWords(el, text, offset) {
   el.setAttribute("aria-label", text);
-  el.innerHTML = [...text]
-    .map((ch, i) => `<span class="ch" aria-hidden="true" style="--i:${i + offset}">${ch === " " ? "&nbsp;" : escapeHtml(ch)}</span>`)
-    .join("");
+  el.innerHTML = text.split(/\s+/)
+    .map((w, i) => `<span class="ch" aria-hidden="true" style="--i:${i + offset}">${escapeHtml(w)}</span>`)
+    .join(" ");
 }
 
 /* ---------------- Envelope intro ---------------- */
@@ -280,15 +285,15 @@ function initCountdown() {
   const els = Object.fromEntries($$("[data-cd]").map((el) => [el.dataset.cd, el]));
   const fun = $("#cdFun");
   const jokes = [
-    (d) => `That's about ${(d * 3).toLocaleString()} cups of coffee for the nervous groom ☕`,
-    (d) => `…or roughly ${(d * 2).toLocaleString()} times the bride re-checks the seating chart 📋`,
-    (d) => `Enough time to learn ${Math.max(1, Math.floor(d / 14))} new dance moves. Start practising 💃`,
-    (d) => `The cat has ${d.toLocaleString()} days left to accept this 🐈`,
+    (d) => `يعني تقريباً ${num(d * 3)} فنجان قهوة للعريس المتوتر ☕`,
+    (d) => `…أو ${num(d * 2)} مرة ستراجع فيها العروس ترتيب الطاولات 📋`,
+    (d) => `وقت كافٍ لتعلّم ${num(Math.max(1, Math.floor(d / 7)))} حركات دبكة جديدة. ابدأ التمرين 💃`,
+    (d) => `أمام القطة ${num(d)} يوماً لتتقبّل الأمر 🐈`,
   ];
   let jokeIdx = 0;
 
   const set = (key, val) => {
-    const v = String(val).padStart(2, "0");
+    const v = num(val, 2);
     if (els[key].textContent !== v) {
       els[key].textContent = v;
       els[key].classList.remove("tick");
@@ -301,7 +306,7 @@ function initCountdown() {
     const diff = weddingDate - new Date();
     if (diff <= 0) {
       ["days", "hours", "minutes", "seconds"].forEach((k) => set(k, 0));
-      fun.textContent = "We're married! Thank you for celebrating with us 🎉";
+      fun.textContent = "تزوّجنا! شكراً لمشاركتنا الفرحة 🎉";
       return;
     }
     const s = Math.floor(diff / 1000);
@@ -357,12 +362,13 @@ function initScratch() {
       ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.5, 1.5);
     }
     ctx.fillStyle = "rgba(90, 60, 10, .75)";
+    ctx.direction = "rtl";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `600 ${Math.max(18, r.width / 16)}px Quicksand, sans-serif`;
-    ctx.fillText("✨ Scratch me ✨", r.width / 2, r.height / 2 - 10);
-    ctx.font = `500 ${Math.max(12, r.width / 30)}px Quicksand, sans-serif`;
-    ctx.fillText("(use your finger or mouse)", r.width / 2, r.height / 2 + 22);
+    ctx.font = `800 ${Math.max(20, r.width / 14)}px Tajawal, sans-serif`;
+    ctx.fillText("✨ امسح هنا ✨", r.width / 2, r.height / 2 - 12);
+    ctx.font = `500 ${Math.max(13, r.width / 28)}px Tajawal, sans-serif`;
+    ctx.fillText("(بإصبعك أو بالماوس)", r.width / 2, r.height / 2 + 22);
     ctx.globalCompositeOperation = "destination-out";
   };
 
@@ -446,15 +452,15 @@ function initQuiz() {
   const finish = () => {
     bar.style.width = "100%";
     const total = CONFIG.quiz.length;
-    const verdict = score === total ? "Perfect score! Are you secretly living with us? 🕵️"
-      : score >= total * 0.6 ? "Impressive! You clearly pay attention. 👏"
-      : score > 0 ? "Not bad! We'll fill you in at the reception. 😉"
-      : "Zero?! Did you even read the story section? 😂";
+    const verdict = score === total ? "علامة كاملة! هل تعيش معنا سراً؟ 🕵️"
+      : score >= total * 0.6 ? "رائع! واضح أنك منتبه لكل شيء 👏"
+      : score > 0 ? "لا بأس! سنخبرك بالباقي في الحفلة 😉"
+      : "صفر؟! هل قرأت حكايتنا أصلاً؟ 😂";
     q.classList.remove("swap"); void q.offsetWidth; q.classList.add("swap");
-    q.textContent = `You scored ${score} / ${total}`;
+    q.textContent = `نتيجتك: ${num(score)} من ${num(total)}`;
     fun.textContent = verdict;
     btns.forEach((b) => (b.hidden = true));
-    next.textContent = "Play again ↺";
+    next.textContent = "العب مرة أخرى ↻";
     next.hidden = false;
     if (score >= total * 0.6) {
       const r = $("#quizCard").getBoundingClientRect();
@@ -472,9 +478,9 @@ function initQuiz() {
       else if (x === b) x.classList.add("wrong");
       else x.classList.add("dim");
     });
-    fun.textContent = (right ? "Correct! " : "Nope! ") + item.fun;
+    fun.textContent = (right ? "صح! " : "لا! ") + item.fun;
     fun.classList.add("show");
-    next.textContent = idx === CONFIG.quiz.length - 1 ? "See my score →" : "Next question →";
+    next.textContent = idx === CONFIG.quiz.length - 1 ? "اعرض نتيجتي ←" : "السؤال التالي ←";
     next.hidden = false;
     if (right) {
       const r = b.getBoundingClientRect();
@@ -483,7 +489,7 @@ function initQuiz() {
   }));
 
   next.addEventListener("click", () => {
-    if (btns[0].hidden) { idx = 0; score = 0; next.textContent = "Next question →"; show(); return; }
+    if (btns[0].hidden) { idx = 0; score = 0; show(); return; }
     idx++;
     idx >= CONFIG.quiz.length ? finish() : show();
   });
@@ -493,7 +499,6 @@ function initQuiz() {
 
 /* ---------------- Events ---------------- */
 function renderEvents() {
-  const fmtTime = (s) => new Date(s).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
   $("#eventsList").innerHTML = CONFIG.events.map((e, i) => `
     <article class="event glass reveal" style="transition-delay:${i * 0.12}s">
       <span class="event-icon">${e.icon}</span>
@@ -503,8 +508,8 @@ function renderEvents() {
       ${e.address ? `<div class="event-address">${escapeHtml(e.address)}</div>` : ""}
       <p class="event-note">${escapeHtml(e.note)}</p>
       <div class="event-actions">
-        ${e.address ? `<a class="btn btn-ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place + ", " + e.address)}">📍 Map</a>` : ""}
-        <button class="btn btn-gold small" data-ics="${i}">📅 Add to calendar</button>
+        ${e.address ? `<a class="btn btn-ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place + ", " + e.address)}">📍 الخريطة</a>` : ""}
+        <button class="btn btn-gold small" data-ics="${i}">📅 أضف للتقويم</button>
       </div>
     </article>`).join("");
 
@@ -536,13 +541,13 @@ function downloadIcs(e) {
     `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@wedding`,
     `DTSTAMP:${fmt(new Date())}`,
     `DTSTART:${fmt(e.start)}`, `DTEND:${fmt(e.end)}`,
-    `SUMMARY:${esc(`${CONFIG.bride} & ${CONFIG.groom} — ${e.title}`)}`,
+    `SUMMARY:${esc(`${coupleNames} — ${e.title}`)}`,
     `LOCATION:${esc([e.place, e.address].filter(Boolean).join(", "))}`,
     `DESCRIPTION:${esc(e.note)}`,
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
-  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: `${e.title.replace(/\s+/g, "-")}.ics` });
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `wedding-${CONFIG.events.indexOf(e) + 1}.ics` });
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -577,27 +582,27 @@ function initRsvp() {
   let guests = 1, dodges = 0;
 
   const guestLines = {
-    1: "Just you. Perfect.",
-    2: "A plus-one! Ooh la la 💕",
-    3: "Bringing the squad, I see.",
-    4: "A whole family! The buffet is nervous.",
-    5: "Okay, are you bringing a football team? ⚽",
+    1: "أنت فقط. ممتاز.",
+    2: "ومعك شخص مميز! 💕",
+    3: "أحضرت الشلّة معك، واضح.",
+    4: "عائلة كاملة! البوفيه بدأ يقلق.",
+    5: "هل ستُحضر فريق كرة قدم؟ ⚽",
   };
 
   $$(".step").forEach((b) => b.addEventListener("click", () => {
     guests = Math.min(5, Math.max(1, guests + Number(b.dataset.step)));
-    countEl.textContent = guests;
+    countEl.textContent = num(guests);
     countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump");
     guestFun.textContent = guestLines[guests];
   }));
 
   const noLines = [
-    "Are you sure? 🥺",
-    "Think about the cake 🎂",
-    "The cat will be sad 😿",
-    "There's an open bar… of juice 🧃",
-    "We'll play your song! 🎶",
-    "Last chance… 👀",
+    "متأكد؟ 🥺",
+    "فكّر بالكيك 🎂",
+    "القطة رح تزعل 😿",
+    "في عصير مفتوح! 🧃",
+    "رح نشغّل أغنيتك المفضّلة 🎶",
+    "فرصة أخيرة… 👀",
   ];
 
   let lastDodge = 0;
@@ -628,7 +633,7 @@ function initRsvp() {
 
     if (dodges >= noLines.length) {
       setTimeout(() => {
-        noBtn.textContent = "Fine… YES! 😅";
+        noBtn.textContent = "خلص… جاي! 😅";
         noBtn.classList.remove("btn-ghost");
         noBtn.classList.add("btn-primary");
         noBtn.style.transform = "scale(1.05)";
@@ -649,23 +654,23 @@ function initRsvp() {
   $("#declineLink").addEventListener("click", () => {
     const name = $("#rsvpName").value.trim();
     if (!name) {
-      err.textContent = "Add your name first, so we know who to miss 🥲";
+      err.textContent = "اكتب اسمك أولاً لنعرف من سنفتقد 🥲";
       $("#rsvpName").focus();
       return;
     }
     err.textContent = "";
     const msg = $("#rsvpMsg").value.trim();
-    const text = `💌 RSVP for ${CONFIG.bride} & ${CONFIG.groom}'s wedding\n\nName: ${name}\nAttending: Sadly no 💔${msg ? `\nMessage: ${msg}` : ""}`;
+    const text = `💌 الرد على دعوة زفاف ${coupleNames}\n\nالاسم: ${name}\nالحضور: للأسف لا 💔${msg ? `\nرسالة: ${msg}` : ""}`;
     if (CONFIG.whatsapp) window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    else if (CONFIG.email) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`RSVP — ${name}`)}&body=${encodeURIComponent(text)}`;
-    err.textContent = "We'll miss you! Thanks for letting us know 💕";
+    else if (CONFIG.email) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`تأكيد حضور — ${name}`)}&body=${encodeURIComponent(text)}`;
+    err.textContent = "سنفتقدك! شكراً لإخبارنا 💕";
   });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = $("#rsvpName").value.trim();
     if (!name) {
-      err.textContent = "We need your name! (Nicknames accepted, \"Batman\" is taken.)";
+      err.textContent = "نحتاج اسمك! (الألقاب مقبولة، لكن «باتمان» محجوز)";
       $("#rsvpName").focus();
       $("#rsvpName").animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 300, iterations: 2 });
       return;
@@ -679,12 +684,13 @@ function initRsvp() {
   const showDone = (data, celebrate) => {
     form.hidden = true;
     done.hidden = false;
-    $("#doneText").textContent = `See you there, ${data.name}! We've saved ${data.guests === 1 ? "a seat" : `${data.guests} seats`} and a slice of cake with your name on it.`;
-    const text = `💌 RSVP for ${CONFIG.bride} & ${CONFIG.groom}'s wedding\n\nName: ${data.name}\nAttending: YES 🎉\nGuests: ${data.guests}${data.msg ? `\nMessage: ${data.msg}` : ""}`;
+    const seats = data.guests === 1 ? "مقعداً" : data.guests === 2 ? "مقعدين" : `${num(data.guests)} مقاعد`;
+    $("#doneText").textContent = `نراك هناك يا ${data.name}! حجزنا لك ${seats} وقطعة كيك باسمك.`;
+    const text = `💌 تأكيد حضور زفاف ${coupleNames}\n\nالاسم: ${data.name}\nالحضور: نعم 🎉\nعدد الأشخاص: ${data.guests}${data.msg ? `\nرسالة: ${data.msg}` : ""}`;
     const actions = [];
-    if (CONFIG.whatsapp) actions.push(`<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}">Send via WhatsApp 💬</a>`);
-    if (CONFIG.email) actions.push(`<a class="btn btn-gold" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(`RSVP — ${data.name}`)}&body=${encodeURIComponent(text)}">Send via Email ✉️</a>`);
-    $("#doneActions").innerHTML = actions.length ? `<p style="width:100%;margin:0 0 .4rem">Tap below so we actually get your answer:</p>${actions.join("")}` : "";
+    if (CONFIG.whatsapp) actions.push(`<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}">أرسل عبر واتساب 💬</a>`);
+    if (CONFIG.email) actions.push(`<a class="btn btn-gold" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(`تأكيد حضور — ${data.name}`)}&body=${encodeURIComponent(text)}">أرسل عبر الإيميل ✉️</a>`);
+    $("#doneActions").innerHTML = actions.length ? `<p style="width:100%;margin:0 0 .4rem">اضغط هنا لتصلنا إجابتك:</p>${actions.join("")}` : "";
     if (celebrate) {
       confetti.rain(200);
       const r = card.getBoundingClientRect();
@@ -699,14 +705,14 @@ function initRsvp() {
     dodges = 0;
     noBtn.className = "btn btn-ghost";
     noBtn.removeAttribute("style");
-    noBtn.textContent = "Sorry, I can't";
+    noBtn.textContent = "للأسف لا أستطيع";
   });
 
   try {
     const saved = JSON.parse(localStorage.getItem("wedding-rsvp"));
     if (saved?.name) {
       guests = saved.guests;
-      countEl.textContent = guests;
+      countEl.textContent = num(guests);
       guestFun.textContent = guestLines[guests];
       $("#rsvpName").value = saved.name;
       $("#rsvpMsg").value = saved.msg || "";
