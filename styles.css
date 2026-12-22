@@ -733,8 +733,19 @@ body.revealed .scroll-cue { animation: fadeUp 1s ease 3s forwards; }
 }
 .step:hover { background: var(--blush); }
 .step:active { transform: scale(0.9); }
-.stepper output { font-family: var(--serif); font-size: 2rem; font-weight: 600; min-width: 1.5ch; text-align: center; color: var(--plum); }
-.stepper output.bump { animation: bounce 0.4s ease; }
+.stepper .guest-input {
+  width: 4.5ch;
+  padding: 0.1rem 0.2rem;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--plum);
+  border-radius: 12px;
+  resize: none;
+}
+.stepper .guest-input.bump { animation: bounce 0.4s ease; }
 .guest-fun { color: var(--ink-soft); font-family: var(--serif); font-size: 1rem; }
 .rsvp-error { color: #b3264a; font-weight: 600; min-height: 1.2em; font-size: 0.9rem; }
 .rsvp-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }

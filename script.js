@@ -30,13 +30,11 @@ const CONFIG = {
   ],
 
   events: [
-    { icon: "💒", title: "الزفّة", start: "2027-01-23T17:00", end: "2027-01-23T18:00",
+    // "end" is optional; leave it out to show only the start time
+    { icon: "💒", title: "الزفّة", start: "2027-01-23T17:00",
       place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
       note: "يُنصح بإحضار المناديل… العريس سيبكي حتماً." },
-    { icon: "🍰", title: "حفل العشاء", start: "2027-01-23T18:30", end: "2027-01-23T22:30",
-      place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
-      note: "عشاء، كيك، ورقصات مثيرة للجدل." },
-    { icon: "💃", title: "السهرة", start: "2027-01-23T22:30", end: "2027-01-24T00:30",
+    { icon: "🎉", title: "السهرة", start: "2027-01-23T18:00",
       place: "قاعات النعمان", address: "Numan Halls | عمّان", map: "Numan Halls Amman",
       note: "أحضر حذاءً مريحاً… وقد أعذر من أنذر." },
   ],
@@ -282,7 +280,7 @@ function initCountdown() {
   const jokes = [
     (d) => `يعني تقريباً ${num(d * 3)} فنجان قهوة للعريس المتوتر ☕`,
     (d) => `…أو ${num(d * 2)} مرة ستراجع فيها العروس ترتيب الطاولات 📋`,
-    (d) => `وقت كافٍ لتعلّم ${num(Math.max(1, Math.floor(d / 7)))} حركات دبكة جديدة. ابدأ التمرين 💃`,
+    (d) => `وقت كافٍ لتعلّم ${num(Math.max(1, Math.floor(d / 7)))} حركات دبكة جديدة. ابدأ التمرين 🎶`,
     (d) => `أمام القطة ${num(d)} يوماً لتتقبّل الأمر 🐈`,
   ];
   let jokeIdx = 0;
@@ -523,7 +521,7 @@ function renderEvents() {
     <article class="event glass reveal" style="transition-delay:${i * 0.12}s">
       <span class="event-icon">${e.icon}</span>
       <h3>${escapeHtml(e.title)}</h3>
-      <div class="event-time">${fmtTime(e.start)} – ${fmtTime(e.end)}</div>
+      <div class="event-time">${e.end ? `${fmtTime(e.start)} – ${fmtTime(e.end)}` : `الساعة ${fmtTime(e.start)}`}</div>
       <div class="event-place">${escapeHtml(e.place)}</div>
       ${e.address ? `<div class="event-address">${escapeHtml(e.address)}</div>` : ""}
       <p class="event-note">${escapeHtml(e.note)}</p>
@@ -560,7 +558,7 @@ function downloadIcs(e) {
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invite//EN", "BEGIN:VEVENT",
     `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@wedding`,
     `DTSTAMP:${fmt(new Date())}`,
-    `DTSTART:${fmt(e.start)}`, `DTEND:${fmt(e.end)}`,
+    `DTSTART:${fmt(e.start)}`, `DTEND:${fmt(e.end || new Date(e.start).getTime() + 2 * 3600000)}`,
     `SUMMARY:${esc(`${coupleNames} — ${e.title}`)}`,
     `LOCATION:${esc([e.place, e.address].filter(Boolean).join(", "))}`,
     `DESCRIPTION:${esc(e.note)}`,
@@ -601,20 +599,30 @@ function initRsvp() {
   const countEl = $("#guestCount"), guestFun = $("#guestFun");
   let guests = 1, dodges = 0;
 
-  const guestLines = {
-    1: "أنت فقط. ممتاز.",
-    2: "ومعك شخص مميز! 💕",
-    3: "أحضرت الشلّة معك، واضح.",
-    4: "عائلة كاملة! البوفيه بدأ يقلق.",
-    5: "هل ستُحضر فريق كرة قدم؟ ⚽",
+  const guestLine = (n) =>
+    n === 1 ? "أنت فقط. ممتاز."
+    : n === 2 ? "ومعك شخص مميز! 💕"
+    : n === 3 ? "أحضرت الشلّة معك، واضح."
+    : n === 4 ? "عائلة كاملة! الكيك بدأ يقلق 🎂"
+    : n < 10 ? "هل ستُحضر فريق كرة قدم؟ ⚽"
+    : n < 20 ? "باص كامل؟ سنحجز لكم الصف الأول 🚌"
+    : "هذه ليست عائلة… هذه عشيرة! أهلاً وسهلاً 😂";
+
+  const toWestern = (s) => s.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x06f0);
+  const setGuests = (n, bump = true) => {
+    guests = Math.max(1, Math.floor(n) || 1);
+    countEl.value = num(guests);
+    guestFun.textContent = guestLine(guests);
+    if (bump) { countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump"); }
   };
 
-  $$(".step").forEach((b) => b.addEventListener("click", () => {
-    guests = Math.min(5, Math.max(1, guests + Number(b.dataset.step)));
-    countEl.textContent = num(guests);
-    countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump");
-    guestFun.textContent = guestLines[guests];
-  }));
+  $$(".step").forEach((b) => b.addEventListener("click", () => setGuests(guests + Number(b.dataset.step))));
+  countEl.addEventListener("focus", () => countEl.select());
+  countEl.addEventListener("input", () => {
+    const n = parseInt(toWestern(countEl.value).replace(/\D/g, ""), 10);
+    if (n > 0) { guests = n; guestFun.textContent = guestLine(n); }
+  });
+  countEl.addEventListener("change", () => setGuests(guests, false));
 
   const noLines = [
     "متأكد؟ 🥺",
@@ -704,7 +712,8 @@ function initRsvp() {
   const showDone = (data, celebrate) => {
     form.hidden = true;
     done.hidden = false;
-    const seats = data.guests === 1 ? "مقعداً" : data.guests === 2 ? "مقعدين" : `${num(data.guests)} مقاعد`;
+    const seats = data.guests === 1 ? "مقعداً" : data.guests === 2 ? "مقعدين"
+      : data.guests <= 10 ? `${num(data.guests)} مقاعد` : `${num(data.guests)} مقعداً`;
     $("#doneText").textContent = `نراك هناك يا ${data.name}! حجزنا لك ${seats} وقطعة كيك باسمك.`;
     const text = `💌 تأكيد حضور زفاف ${coupleNames}\n\nالاسم: ${data.name}\nالحضور: نعم 🎉\nعدد الأشخاص: ${data.guests}${data.msg ? `\nرسالة: ${data.msg}` : ""}`;
     const actions = [];
@@ -731,9 +740,7 @@ function initRsvp() {
   try {
     const saved = JSON.parse(localStorage.getItem("wedding-rsvp"));
     if (saved?.name) {
-      guests = saved.guests;
-      countEl.textContent = num(guests);
-      guestFun.textContent = guestLines[guests];
+      setGuests(saved.guests, false);
       $("#rsvpName").value = saved.name;
       $("#rsvpMsg").value = saved.msg || "";
       showDone(saved, false);
