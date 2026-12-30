@@ -32,7 +32,7 @@ const CONFIG = {
 
   events: [
     // "end" is optional; leave it out to show only the start time
-    { icon: "💒", title: "الزفّة والسهرة", start: "2027-01-23T17:00", end: "2027-01-23T20:00",
+    { icon: "🏢", title: "الزفّة والسهرة", start: "2027-01-23T17:00", end: "2027-01-23T20:00",
       schedule: [
         { title: "الزفّة", start: "2027-01-23T17:00" },
         { title: "السهرة", start: "2027-01-23T17:15", end: "2027-01-23T20:00" },
